@@ -1,0 +1,16 @@
+{
+  "name": "lean-agent-setup",
+  "version": "2026.12.1",
+  "description": "Lean AGENTS.md/CLAUDE.md templates and MIT-licensed skills for Claude Code, Codex and Gemini CLI, tuned for Opus 5.5, GPT-6.2 Sol and Gemini Neon.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "lean-agent-setup": "scripts/setup.mjs" },
+  "files": ["scripts", "templates", "skills.json", "schemas", "docs"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/",
+    "lint": "node scripts/setup.mjs lint AGENTS.md CLAUDE.md",
+    "validate": "node scripts/validate.mjs",
+    "check-updates": "node scripts/check-updates.mjs"
+  }
+}

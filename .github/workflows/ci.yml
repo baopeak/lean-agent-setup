@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Validate skills.json against upstream
+        run: node scripts/validate.mjs --remote
+      - name: Unit and end-to-end tests
+        run: node --test tests/
+        env:
+          NETWORK_TESTS: '1'
+      - name: Lint instruction files and templates
+        run: npm run lint
+      - name: Skill catalog matches skills.json
+        run: node scripts/gen-catalog.mjs --check
+      - name: Quick setup smoke test (all agents, core + frontend)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/demo"
+          node scripts/setup.mjs quick --dir "$RUNNER_TEMP/demo" --profiles core,frontend
+          node scripts/setup.mjs doctor --dir "$RUNNER_TEMP/demo"
+          test -f "$RUNNER_TEMP/demo/AGENTS.md"
+          test -f "$RUNNER_TEMP/demo/.claude/skills/diagnosing-bugs/SKILL.md"

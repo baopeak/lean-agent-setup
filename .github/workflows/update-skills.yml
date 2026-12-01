@@ -1,0 +1,44 @@
+name: update-skills
+
+# Every Monday: move each source to its newest upstream commit, but only when
+# the license is still allowed and every pinned SKILL.md still exists.
+# The result arrives as a pull request; CI must pass before a human merges it.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - id: check
+        run: node scripts/check-updates.mjs --write --report "$RUNNER_TEMP/update-report.md"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Re-validate pinned paths and refresh the catalog
+        if: steps.check.outputs.changed != '0'
+        run: |
+          node scripts/validate.mjs --remote
+          node scripts/gen-catalog.mjs
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        if: steps.check.outputs.changed != '0'
+        with:
+          # PRs opened with the default GITHUB_TOKEN do not trigger CI. Add a
+          # fine-grained token (contents + pull-requests: write) as UPDATE_TOKEN
+          # so the bump PR runs the full test matrix.
+          token: ${{ secrets.UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: bot/update-skills
+          commit-message: 'chore(skills): bump upstream skills to ${{ steps.check.outputs.version }}'
+          title: 'chore(skills): bump upstream skills to ${{ steps.check.outputs.version }}'
+          body-path: ${{ runner.temp }}/update-report.md
+          labels: dependencies
+          delete-branch: true

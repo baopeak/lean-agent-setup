@@ -1,0 +1,259 @@
+{
+  "$schema": "./schemas/skills.schema.json",
+  "version": "2026.12.01",
+  "licensePolicy": {
+    "default": [
+      "MIT"
+    ],
+    "optIn": [],
+    "excluded": {
+      "AgentKit (ak-*)": "Proprietary / All Rights Reserved",
+      "remotion-dev/skills": "No OSI license in repo (Remotion company license)",
+      "trailofbits/skills": "CC-BY-SA-4.0 (share-alike, not MIT)",
+      "Apache-2.0 sources": "Not MIT. Listed under optionalUpstream with their official install route; this tool does not install them."
+    }
+  },
+  "sources": {
+    "mattpocock": {
+      "repo": "mattpocock/skills",
+      "ref": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "license": "MIT"
+    },
+    "addyosmani": {
+      "repo": "addyosmani/agent-skills",
+      "ref": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "license": "MIT"
+    },
+    "vercel": {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT"
+    },
+    "supabase": {
+      "repo": "supabase/agent-skills",
+      "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "license": "MIT"
+    },
+    "uiuxpromax": {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+      "license": "MIT"
+    }
+  },
+  "profiles": {
+    "core": "Every project: plan stress-test, research notes, bug diagnosis, TDD, handoff, instruction writing.",
+    "frontend": "React/Next.js and UI work.",
+    "backend": "Postgres/Supabase, security and performance checklists."
+  },
+  "skills": [
+    {
+      "name": "grilling",
+      "source": "mattpocock",
+      "path": "skills/productivity/grilling",
+      "profiles": [
+        "core"
+      ],
+      "replaces": [
+        "ak:brainstorm",
+        "ak:plan (review step)"
+      ],
+      "why": "Interviews you until the plan has no open questions. Use after plan mode, before code."
+    },
+    {
+      "name": "research",
+      "source": "mattpocock",
+      "path": "skills/engineering/research",
+      "profiles": [
+        "core"
+      ],
+      "replaces": [
+        "ak:research"
+      ],
+      "why": "Background agent reads primary sources and writes a cited Markdown note into the repo."
+    },
+    {
+      "name": "diagnosing-bugs",
+      "source": "mattpocock",
+      "path": "skills/engineering/diagnosing-bugs",
+      "profiles": [
+        "core"
+      ],
+      "replaces": [
+        "ak:fix",
+        "ak:debug"
+      ],
+      "why": "Reproduce, isolate, prove the cause, then fix. ~990k installs on skills.sh."
+    },
+    {
+      "name": "tdd",
+      "source": "mattpocock",
+      "path": "skills/engineering/tdd",
+      "profiles": [
+        "core"
+      ],
+      "requires": [
+        "codebase-design"
+      ],
+      "replaces": [
+        "ak:test"
+      ],
+      "why": "Red-green loop at agreed seams; rules against tautological and implementation-coupled tests."
+    },
+    {
+      "name": "codebase-design",
+      "source": "mattpocock",
+      "path": "skills/engineering/codebase-design",
+      "profiles": [
+        "core"
+      ],
+      "why": "Shared vocabulary (seams, deep modules) that tdd calls into."
+    },
+    {
+      "name": "handoff",
+      "source": "mattpocock",
+      "path": "skills/productivity/handoff",
+      "profiles": [
+        "core"
+      ],
+      "replaces": [
+        "ak:handoff"
+      ],
+      "why": "Compacts the session into a document another agent or runtime can pick up."
+    },
+    {
+      "name": "writing-for-agents",
+      "source": "mattpocock",
+      "path": "skills/productivity/writing-for-agents",
+      "profiles": [
+        "core"
+      ],
+      "why": "Guidance for editing AGENTS.md, CLAUDE.md and skills."
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "source": "vercel",
+      "path": "skills/react-best-practices",
+      "profiles": [
+        "frontend"
+      ],
+      "replaces": [
+        "ak:react-best-practices"
+      ],
+      "why": "Vendor-maintained React/Next.js performance rules."
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "source": "vercel",
+      "path": "skills/composition-patterns",
+      "profiles": [
+        "frontend"
+      ],
+      "why": "React composition patterns from Vercel."
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel",
+      "path": "skills/web-design-guidelines",
+      "profiles": [
+        "frontend"
+      ],
+      "why": "Reviews UI code against Vercel's Web Interface Guidelines."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "uiuxpromax",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "profiles": [
+        "frontend"
+      ],
+      "replaces": [
+        "ak:ui-ux-pro-max"
+      ],
+      "why": "Searchable local design data (palettes, fonts, UX rules). Upstream fixes the palette column bug found in the AK copy."
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "source": "supabase",
+      "path": "skills/supabase-postgres-best-practices",
+      "profiles": [
+        "backend"
+      ],
+      "replaces": [
+        "ak:databases"
+      ],
+      "why": "Postgres rules from Supabase engineering."
+    },
+    {
+      "name": "supabase",
+      "source": "supabase",
+      "path": "skills/supabase",
+      "profiles": [
+        "backend"
+      ],
+      "why": "Supabase platform knowledge (auth, RLS, edge functions)."
+    },
+    {
+      "name": "security-and-hardening",
+      "source": "addyosmani",
+      "path": "skills/security-and-hardening",
+      "profiles": [
+        "backend"
+      ],
+      "why": "OWASP-style checklist with worked patterns."
+    },
+    {
+      "name": "performance-optimization",
+      "source": "addyosmani",
+      "path": "skills/performance-optimization",
+      "profiles": [
+        "backend",
+        "frontend"
+      ],
+      "why": "Measure-first performance workflow with patterns."
+    }
+  ],
+  "optionalUpstream": [
+    {
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "skills": [
+        "docx",
+        "pdf",
+        "pptx",
+        "xlsx",
+        "frontend-design",
+        "webapp-testing",
+        "skill-creator",
+        "mcp-builder"
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-browser",
+      "license": "Apache-2.0",
+      "skills": [
+        "agent-browser"
+      ]
+    },
+    {
+      "repo": "cloudflare/skills",
+      "license": "Apache-2.0",
+      "skills": [
+        "cloudflare",
+        "wrangler",
+        "workers-best-practices",
+        "durable-objects",
+        "web-perf"
+      ]
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "skills": [
+        "hyperframes",
+        "hyperframes-cli",
+        "hyperframes-registry",
+        "media-use"
+      ]
+    }
+  ]
+}
