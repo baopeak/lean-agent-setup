@@ -140,7 +140,7 @@ Repo này cố ý nhỏ. Nếu bạn thích một phương pháp trọn gói, h�
 
 Thêm một skill:
 1. Thêm entry vào `skills.json` (nguồn ghim SHA đầy đủ, license MIT, nêu `why` và profile).
-2. `node scripts/validate.mjs --remote && node --test tests/ && node scripts/gen-catalog.mjs`
+2. `node scripts/validate.mjs --remote && node --test "tests/*.test.mjs" && node scripts/gen-catalog.mjs`
 3. Mở PR, nói rõ skill chặn được lỗi nào mà model tự làm sai. "Nhiều sao" không phải lý do đủ.
 
 Tiêu chí đầy đủ ở [docs/research.md](docs/research.md#5-tiêu-chí-chọn-skill-cho-repo-này).

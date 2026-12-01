@@ -24,7 +24,7 @@ jobs:
       - name: Validate skills.json against upstream
         run: node scripts/validate.mjs --remote
       - name: Unit and end-to-end tests
-        run: node --test tests/
+        run: node --test "tests/*.test.mjs"
         env:
           NETWORK_TESTS: '1'
       - name: Lint instruction files and templates
