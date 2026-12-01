@@ -9,7 +9,7 @@
 Một lệnh là dự án của bạn có một file chỉ dẫn chung cho cả bốn agent và một bộ skill nhỏ, có license rõ, đã ghim phiên bản. Không hook chạy ngầm, không telemetry, không cài gì sau lưng bạn.
 
 ```bash
-npx github:baopeak/lean-agent-setup quick
+npx --allow-git=all github:baopeak/lean-agent-setup quick
 ```
 
 ---
@@ -45,22 +45,29 @@ Cần Node 20+ và git.
 
 ```bash
 # Trong thư mục dự án: tạo AGENTS.md, CLAUDE.md, .gemini/settings.json và cài skill lõi
-npx github:baopeak/lean-agent-setup quick
+npx --allow-git=all github:baopeak/lean-agent-setup quick
 
 # Thêm skill cho frontend và backend
-npx github:baopeak/lean-agent-setup install --profiles core,frontend,backend
+npx --allow-git=all github:baopeak/lean-agent-setup install --profiles core,frontend,backend
 
 # Cài cho mọi dự án (thư mục home) thay vì một dự án
-npx github:baopeak/lean-agent-setup install --scope user
+npx --allow-git=all github:baopeak/lean-agent-setup install --scope user
 
 # Tạo bộ chỉ dẫn global: ~/.codex/AGENTS.md, ~/.claude/CLAUDE.md, ~/.gemini/AGENTS.md
-npx github:baopeak/lean-agent-setup init --scope user
+npx --allow-git=all github:baopeak/lean-agent-setup init --scope user
 
 # Kiểm tra: skill nào lệch phiên bản, bị sửa tay, file chỉ dẫn có vấn đề gì
-npx github:baopeak/lean-agent-setup doctor
+npx --allow-git=all github:baopeak/lean-agent-setup doctor
 ```
 
-Hoặc clone về rồi chạy `node scripts/setup.mjs <lệnh>`. Sau `quick`, mở `AGENTS.md` và điền các dòng `TODO`: lệnh test, chỗ code dễ gây hiểu nhầm, quy ước riêng. Chỉ thế thôi.
+Từ npm 12, `npx` mặc định từ chối tải package từ git, nên cần cờ `--allow-git=all`. Không muốn bật cờ đó thì clone về:
+
+```bash
+git clone https://github.com/baopeak/lean-agent-setup ~/lean-agent-setup
+node ~/lean-agent-setup/scripts/setup.mjs quick --dir .
+```
+
+Sau `quick`, mở `AGENTS.md` và điền các dòng `TODO`: lệnh test, chỗ code dễ gây hiểu nhầm, quy ước riêng. Chỉ thế thôi.
 
 ## Có gì trong bộ
 
