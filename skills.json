@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/skills.schema.json",
-  "version": "2026.12.01",
+  "version": "2026.12.14",
   "licensePolicy": {
     "default": [
       "MIT"
@@ -16,17 +16,17 @@
   "sources": {
     "mattpocock": {
       "repo": "mattpocock/skills",
-      "ref": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "ref": "665a2d04a818b88e57e5f535f958794134857c25",
       "license": "MIT"
     },
     "addyosmani": {
       "repo": "addyosmani/agent-skills",
-      "ref": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "license": "MIT"
     },
     "vercel": {
       "repo": "vercel-labs/agent-skills",
-      "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "license": "MIT"
     },
     "supabase": {
@@ -36,7 +36,7 @@
     },
     "uiuxpromax": {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "ref": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+      "ref": "8b1c52645dde6310ec1e2635b26ee59cd54a28c1",
       "license": "MIT"
     }
   },
